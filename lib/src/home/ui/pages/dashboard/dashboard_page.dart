@@ -4,6 +4,7 @@ import 'package:loands_flutter/src/home/data/responses/summary_of_dashboard_resp
 import 'package:loands_flutter/src/home/ui/pages/dashboard/dashboard_controller.dart';
 import 'package:loands_flutter/src/home/ui/widgets/item_action_widget.dart';
 import 'package:loands_flutter/src/home/ui/widgets/item_activity_widget.dart';
+import 'package:loands_flutter/src/utils/ui/widgets/admin_only_widget.dart';
 import 'package:utils/utils.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -63,11 +64,13 @@ class DashboardPage extends StatelessWidget {
                 title: 'Créditos',
                 value: response?.loans,
               ),
-              ItemActionWidget(
-                size: size,
-                title: 'Capital',
-                value: response?.amounts,
-                onTap: controller.goToPaymentSummary,
+              AdminOnlyWidget(
+                child: ItemActionWidget(
+                  size: size,
+                  title: 'Capital',
+                  value: response?.amounts,
+                  onTap: controller.goToPaymentSummary,
+                ),
               ),
             ],
           ),
@@ -75,11 +78,13 @@ class DashboardPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              ItemActionWidget(
-                size: size,
-                title: 'Lucro',
-                value: response?.ganancy,
-                onTap: controller.goToCapitalMovements,
+              AdminOnlyWidget(
+                child: ItemActionWidget(
+                  size: size,
+                  title: 'Lucro',
+                  value: response?.ganancy,
+                  onTap: controller.goToCapitalMovements,
+                ),
               ),
               ItemActionWidget(
                 size: size,
@@ -93,11 +98,13 @@ class DashboardPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              ItemActionWidget(
-                size: size,
-                title: 'Inyección',
-                value: response?.injection.formatDecimals(),
-                onTap: controller.goToInjections,
+              AdminOnlyWidget(
+                child: ItemActionWidget(
+                  size: size,
+                  title: 'Inyección',
+                  value: response?.injection.formatDecimals(),
+                  onTap: controller.goToInjections,
+                ),
               ),
               ItemActionWidget(
                 size: size,

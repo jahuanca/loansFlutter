@@ -5,6 +5,7 @@ import 'package:loands_flutter/src/login/ui/pages/login/login_ui.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
 import 'package:loands_flutter/src/utils/core/ids_get.dart';
 import 'package:loands_flutter/src/utils/core/local_preferences.dart';
+import 'package:loands_flutter/src/utils/core/session/session_service.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/loading/loading_service.dart';
 import 'package:loands_flutter/src/login/domain/entities/login_entity.dart';
 import 'package:loands_flutter/src/login/domain/use_cases/login_use_case.dart';
@@ -58,6 +59,8 @@ class LoginController extends GetxController {
           .setKeepSesion(ui.keepSesion!.value.orFalse());
       await LocalPreferences().setEmail(ui.username!.value.orEmpty());
       await UserPreferences().setToken(loginEntity.token);
+      await Get.find<SessionService>()
+          .saveSession(idTypeUser: loginEntity.idTypeUser);
       Get.off(() => NavigationContentPage(),
           binding: NavigationContentBinding());
     }

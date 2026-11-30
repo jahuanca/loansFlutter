@@ -3,6 +3,7 @@ import 'package:utils/utils.dart';
 const String keepSesionKey = 'keepSesionKey';
 const String emailKey = 'emailKey';
 const String isOfflineKey = 'isOfflineKey';
+const String idTypeUserKey = 'idTypeUserKey';
 
 class LocalPreferences {
   bool keepSesion() => UserPreferences().getBool(keepSesionKey);
@@ -19,4 +20,9 @@ class LocalPreferences {
 
   Future<void> setEmail(String value) =>
       UserPreferences().setString(emailKey, value);
+
+  int? idTypeUser() => UserPreferences().getInt(idTypeUserKey);
+
+  Future<void> setIdTypeUser(int value) =>
+      UserPreferences().setInt(idTypeUserKey, value);
 }

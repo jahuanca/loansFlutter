@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:loands_flutter/src/login/di/login_binding.dart';
 import 'package:loands_flutter/src/login/ui/pages/login/login_page.dart';
+import 'package:loands_flutter/src/utils/core/session/session_service.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/loading/loading_service.dart';
 import 'package:utils/utils.dart';
 
@@ -40,6 +41,7 @@ class ErrorService extends GetxService {
 
   void _goToLogin(BuildContext context) async {
     await UserPreferences().clearAll();
+    Get.find<SessionService>().clear();
     await Hive.deleteFromDisk();
     if (!context.mounted) return;
     LoginBinding().dependencies();
