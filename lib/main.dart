@@ -10,6 +10,7 @@ import 'package:loands_flutter/src/home/data/responses/summary_of_dashboard_resp
 import 'package:loands_flutter/src/loans/domain/entities/loan_entity.dart';
 import 'package:loands_flutter/src/utils/core/analytics/analytics_service.dart';
 import 'package:loands_flutter/src/utils/core/feature_flag/feature_flag_service.dart';
+import 'package:loands_flutter/src/utils/core/session/session_service.dart';
 import 'package:loands_flutter/src/utils/domain/entities/payment_frequency_entity.dart';
 import 'package:loands_flutter/src/utils/domain/entities/payment_method_entity.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/error/error_service.dart';
@@ -30,6 +31,7 @@ void main() async {
   Get.put(FeatureFlagService());
   Get.put(AnalyticsService());
   Get.put(ErrorService());
+  Get.put(SessionService());
 
   await Hive.initFlutter();
   Hive.registerAdapter(SummaryOfDashboardResponseAdapter());

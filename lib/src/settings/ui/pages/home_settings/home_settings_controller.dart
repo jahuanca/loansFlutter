@@ -7,6 +7,7 @@ import 'package:loands_flutter/src/settings/di/settings_binding.dart';
 import 'package:loands_flutter/src/settings/ui/pages/home_settings/home_settings_enum.dart';
 import 'package:loands_flutter/src/settings/ui/pages/settings_option_enum.dart';
 import 'package:loands_flutter/src/settings/ui/pages/update_password/update_password_page.dart';
+import 'package:loands_flutter/src/utils/core/session/session_service.dart';
 import 'package:loands_flutter/src/utils/ui/pages/routes_app.dart';
 import 'package:loands_flutter/src/utils/ui/pages/video_player/video_page.dart';
 import 'package:utils/utils.dart';
@@ -15,6 +16,7 @@ class HomeSettingsController extends GetxController {
 
   void _logout() async {
     await UserPreferences().clearAll();
+    Get.find<SessionService>().clear();
     await Hive.deleteFromDisk();
     Get.offAll(() => LoginPage(), binding: LoginBinding());
   }

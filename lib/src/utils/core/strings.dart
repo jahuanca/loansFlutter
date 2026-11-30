@@ -110,3 +110,4 @@ const String couldNotOpenAppString = 'No se pudo abrir la aplicación';
 const String whatsAppString = 'WhatsApp';
 const String smsString = 'SMS';
 const String goToHomeString = 'Volver al inicio';
+const String onlyAdminString = 'Solo un administrador puede acceder a esta opción';

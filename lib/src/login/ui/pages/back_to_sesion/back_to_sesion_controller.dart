@@ -12,6 +12,7 @@ import 'package:loands_flutter/src/utils/core/feature_flag/flags.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
 import 'package:loands_flutter/src/utils/core/ids_get.dart';
 import 'package:loands_flutter/src/utils/core/local_preferences.dart';
+import 'package:loands_flutter/src/utils/core/session/session_service.dart';
 import 'package:loands_flutter/src/utils/core/strings.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/loading/loading_service.dart';
 import 'package:local_auth/local_auth.dart';
@@ -74,6 +75,8 @@ class BackToSesionController extends GetxController {
       LoginEntity loginEntity = data;
       await LocalPreferences().setKeepSesion(ui.keepSesion!.value.orFalse());
       await UserPreferences().setToken(loginEntity.token);
+      await Get.find<SessionService>()
+          .saveSession(idTypeUser: loginEntity.idTypeUser);
       Get.off(() => NavigationContentPage(),
           binding: NavigationContentBinding());
     }

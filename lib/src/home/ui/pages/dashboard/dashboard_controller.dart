@@ -16,6 +16,7 @@ import 'package:loands_flutter/src/home/ui/pages/payment_summary/payment_summary
 import 'package:loands_flutter/src/loans/data/requests/get_quotas_by_date_request.dart';
 import 'package:loands_flutter/src/home/domain/use_cases/get_quotas_by_date_use_case.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
+import 'package:loands_flutter/src/utils/core/session/admin_guard.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/error/error_service.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/loading/loading_service.dart';
 import 'package:loands_flutter/src/utils/core/ids_get.dart';
@@ -107,6 +108,7 @@ class DashboardController extends GetxController {
   }
 
   void goToPaymentSummary() {
+    if (canAccessAdmin().not()) return;
     Get.to(() => PaymentSummaryPage(), binding: PaymentSummaryBinding());
   }
 
@@ -115,6 +117,7 @@ class DashboardController extends GetxController {
   }
 
   void goToInjections() {
+    if (canAccessAdmin().not()) return;
     Get.to(() => InjectionsPage(), binding: InjectionsBinding());
   }
 
@@ -123,6 +126,7 @@ class DashboardController extends GetxController {
   }
 
   void goToCapitalMovements() {
+    if (canAccessAdmin().not()) return;
     Get.to(() => CapitalMovementsPage(), binding: CapitalMovementsBinding());
   }
 
