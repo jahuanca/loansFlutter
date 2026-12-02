@@ -111,3 +111,5 @@ const String whatsAppString = 'WhatsApp';
 const String smsString = 'SMS';
 const String goToHomeString = 'Volver al inicio';
 const String onlyAdminString = 'Solo un administrador puede acceder a esta opción';
+const String notificationsString = 'Notificaciones';
+const String noPendingNotificationsString = 'No hay notificaciones pendientes';

@@ -4,6 +4,7 @@ import 'package:loands_flutter/src/home/data/responses/summary_of_dashboard_resp
 import 'package:loands_flutter/src/home/ui/pages/dashboard/dashboard_controller.dart';
 import 'package:loands_flutter/src/home/ui/widgets/item_action_widget.dart';
 import 'package:loands_flutter/src/home/ui/widgets/item_activity_widget.dart';
+import 'package:loands_flutter/src/utils/core/strings.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/admin_only_widget.dart';
 import 'package:utils/utils.dart';
 
@@ -27,7 +28,13 @@ class DashboardPage extends StatelessWidget {
         onRefresh: controller.getAll,
         child: Scaffold(
           backgroundColor: Colors.white,
-          appBar: appBarWidget(text: 'Inicio'),
+          appBar: appBarWidget(text: 'Inicio', actions: [
+            IconButton(
+              onPressed: controller.goToNotifications,
+              tooltip: notificationsString,
+              icon: const Icon(Icons.notifications_outlined),
+            ),
+          ]),
           body: SizedBox(
             width: size.width,
             height: size.height,

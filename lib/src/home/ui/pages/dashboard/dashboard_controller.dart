@@ -15,6 +15,8 @@ import 'package:loands_flutter/src/home/ui/pages/next_renewal/next_renewal_page.
 import 'package:loands_flutter/src/home/ui/pages/payment_summary/payment_summary_page.dart';
 import 'package:loands_flutter/src/loans/data/requests/get_quotas_by_date_request.dart';
 import 'package:loands_flutter/src/home/domain/use_cases/get_quotas_by_date_use_case.dart';
+import 'package:loands_flutter/src/notifications/di/notifications_binding.dart';
+import 'package:loands_flutter/src/notifications/ui/pages/notifications/notifications_page.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
 import 'package:loands_flutter/src/utils/core/session/admin_guard.dart';
 import 'package:loands_flutter/src/utils/ui/widgets/error/error_service.dart';
@@ -128,6 +130,10 @@ class DashboardController extends GetxController {
   void goToCapitalMovements() {
     if (canAccessAdmin().not()) return;
     Get.to(() => CapitalMovementsPage(), binding: CapitalMovementsBinding());
+  }
+
+  void goToNotifications() {
+    Get.to(() => NotificationsPage(), binding: NotificationsBinding());
   }
 
   void changeDatePicker(DateTime? dateTime) {
