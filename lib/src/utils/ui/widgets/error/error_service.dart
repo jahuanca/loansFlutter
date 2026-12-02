@@ -8,6 +8,8 @@ import 'package:loands_flutter/src/utils/ui/widgets/loading/loading_service.dart
 import 'package:utils/utils.dart';
 
 class ErrorService extends GetxService {
+  static const Duration _snackbarDuration = Duration(seconds: 1);
+
   bool isShowing = false;
 
   void show({
@@ -18,24 +20,31 @@ class ErrorService extends GetxService {
     if (isShowing) return;
 
     isShowing = true;
-    switch (errorEntity.statusCode) {
-      case 401:
-      case 422:
-        bool result = await showAlertWidget(
-            context: context,
-            message: 'Token vencido, debe volver a iniciar sesión.');
-        if (result) {
-          // ignore: use_build_context_synchronously
-          _goToLogin(context);
-        }
-        break;
-      default:
-        showSnackbarWidget(
-          context: context, 
-          typeSnackbar: TypeSnackbar.error, 
-          message: errorEntity.title
-        );
-        break;
+    try {
+      switch (errorEntity.statusCode) {
+        case 401:
+        case 422:
+          bool result = await showAlertWidget(
+              context: context,
+              message: 'Token vencido, debe volver a iniciar sesión.');
+          if (result) {
+            // ignore: use_build_context_synchronously
+            _goToLogin(context);
+          }
+          break;
+        default:
+          showSnackbarWidget(
+            context: context, 
+            typeSnackbar: TypeSnackbar.error, 
+            message: errorEntity.title,
+            duration: _snackbarDuration,
+          );
+          // showSnackbarWidget no espera a que se cierre el snackbar.
+          await Future.delayed(_snackbarDuration);
+          break;
+      }
+    } finally {
+      hide();
     }
   }
 

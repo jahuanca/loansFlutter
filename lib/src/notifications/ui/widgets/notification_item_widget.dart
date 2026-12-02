@@ -4,12 +4,18 @@ import 'package:utils/utils.dart';
 
 class NotificationItemWidget extends StatelessWidget {
   final NotificationEntity notification;
+  final void Function()? onTap;
 
-  const NotificationItemWidget({super.key, required this.notification});
+  const NotificationItemWidget({
+    super.key,
+    required this.notification,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
+      onTap: onTap,
       title: Text((notification.customer?.fullName).orEmpty()),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

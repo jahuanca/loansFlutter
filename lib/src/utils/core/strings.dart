@@ -113,3 +113,5 @@ const String goToHomeString = 'Volver al inicio';
 const String onlyAdminString = 'Solo un administrador puede acceder a esta opción';
 const String notificationsString = 'Notificaciones';
 const String noPendingNotificationsString = 'No hay notificaciones pendientes';
+const String customerWithoutRegisteredPhoneString = 'El cliente no tiene teléfono registrado';
+const String couldNotMarkAsSentString = 'No se pudo marcar la notificación como enviada';
