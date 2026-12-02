@@ -15,5 +15,9 @@ scripts:
   activate_analytic:
     run: adb shell setprop debug.firebase.analytics.app com.example.loands_flutter
     description: Activate analytics for DebugView Firebase
+
+  create_apk:
+    run: fvm flutter build apk --release --dart-define-from-file=env.json
+    description: Create apk with environment
   dev:
     run: fvm flutter run --dart-define-from-file=env.json
