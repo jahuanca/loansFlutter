@@ -37,8 +37,10 @@ class NotificationsPage extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: notifications.length,
       separatorBuilder: (context, index) => const Divider(),
-      itemBuilder: (context, index) =>
-          NotificationItemWidget(notification: notifications[index]),
+      itemBuilder: (context, index) => NotificationItemWidget(
+        notification: notifications[index],
+        onTap: () => controller.sendNotification(notifications[index]),
+      ),
     );
   }
 
