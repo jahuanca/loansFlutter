@@ -18,8 +18,11 @@ class NotificationsController extends GetxController {
   final MarkNotificationSentUseCase markNotificationSentUseCase;
 
   /// null = aún no se cargó. Así el estado vacío solo sale si el backend
-  /// respondió sin pendientes, no mientras carga ni cuando hay un error.
+  /// respondió sin resultados, no mientras carga ni cuando hay un error.
   List<NotificationEntity>? notifications;
+
+  /// Filtro activo: idOfPendingNotification o idOfSentNotification.
+  int idStateSelected = idOfPendingNotification;
 
   NotificationsController({
     required this.getNotificationsUseCase,
@@ -32,11 +35,20 @@ class NotificationsController extends GetxController {
     super.onReady();
   }
 
+  Future<void> onChangedState(int idState) async {
+    if (idState == idStateSelected) return;
+    idStateSelected = idState;
+    // Se vacía para no mostrar la lista anterior bajo el filtro nuevo.
+    notifications = null;
+    update([pageIdGet]);
+    await getNotifications();
+  }
+
   Future<void> getNotifications() async {
     showLoading();
     final Result<List<NotificationEntity>> result =
         await getNotificationsUseCase.execute(
-      GetNotificationsRequest(idStateNotification: idOfPendingNotification),
+      GetNotificationsRequest(idStateNotification: idStateSelected),
     );
     hideLoading();
     switch (result) {
@@ -51,7 +63,8 @@ class NotificationsController extends GetxController {
   }
 
   /// Pide el canal, abre WhatsApp o SMS con el mensaje y, solo si la app se
-  /// abrió, marca la notificación como enviada.
+  /// abrió, marca la notificación como enviada. Con una ya enviada es un
+  /// reenvío: el backend actualiza el canal y la fecha de envío.
   Future<void> sendNotification(NotificationEntity notification) async {
     final String phone = notification.phone.orEmpty().trim();
     if (phone.isEmpty) {
@@ -109,7 +122,7 @@ class NotificationsController extends GetxController {
     } finally {
       hideLoading();
     }
-    // La respuesta no trae el cliente ni el tipo: se recargan las pendientes.
+    // La respuesta no trae el cliente ni el tipo: se recarga la lista activa.
     await getNotifications();
   }
 
