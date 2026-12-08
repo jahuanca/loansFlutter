@@ -28,7 +28,7 @@ class PayQuotaPage extends StatelessWidget {
             appBar: appBarWidget(
                 text: '#P${controller.quota?.idLoan}: Pago de cuota',
                 hasArrowBack: true),
-            bottomNavigationBar: _bottomNavigation(),
+            bottomNavigationBar: SafeArea(child: _bottomNavigation()),
             body: ListView(
               children: [
                 _form(context),

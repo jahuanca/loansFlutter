@@ -22,7 +22,7 @@ class AddRenewalPage extends StatelessWidget {
         onRefresh: controller.goRefresh,
         child: Scaffold(
           appBar: appBarWidget(text: 'Vincular renovación'),
-          bottomNavigationBar: _bottomNavigation(),
+          bottomNavigationBar: SafeArea(child: _bottomNavigation()),
           body: SingleChildScrollView(
             child: Column(
               children: [

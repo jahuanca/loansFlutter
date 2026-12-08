@@ -18,7 +18,7 @@ class CapitalMovementsPage extends StatelessWidget {
       builder: (_) => RefreshIndicator(
         onRefresh: controller.getCapitalMovements,
         child: Scaffold(
-          bottomNavigationBar: _bottomSection(),
+          bottomNavigationBar: SafeArea(child: _bottomSection()),
           appBar: appBarWidget(text: 'Movimientos de caja'),
           body: ListView.builder(
             itemCount: controller.movements.length,

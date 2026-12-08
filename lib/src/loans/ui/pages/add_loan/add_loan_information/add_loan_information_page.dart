@@ -34,7 +34,7 @@ class AddLoanInformationPage extends StatelessWidget {
         },
         child: Scaffold(
           appBar: appBarWidget(text: monthlyLoanString, hasArrowBack: true),
-          bottomNavigationBar: _bottomButtons(),
+          bottomNavigationBar: SafeArea(child: _bottomButtons()),
           body: SingleChildScrollView(
             child: Column(
               children: [

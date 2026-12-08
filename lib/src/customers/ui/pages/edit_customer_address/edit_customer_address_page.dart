@@ -76,9 +76,11 @@ class EditCustomerAddressPage extends StatelessWidget {
             _imagePicker(),
         ],
       ),
-      bottomNavigationBar: Padding(
-        padding: defaultPadding,
-        child: ButtonWidget(text: saveString, onTap: controller.save),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: defaultPadding,
+          child: ButtonWidget(text: saveString, onTap: controller.save),
+        ),
       ),
     );
   }

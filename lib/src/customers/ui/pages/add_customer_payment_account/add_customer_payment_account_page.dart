@@ -31,10 +31,12 @@ class AddCustomerPaymentAccountPage extends StatelessWidget {
           text: titleAppbar,
           hasArrowBack: true,
         ),
-        bottomNavigationBar: ButtonWidget(
-          padding: defaultPadding,
-          text: confirmString,
-          onTap: controller.goConfirm,
+        bottomNavigationBar: SafeArea(
+          child: ButtonWidget(
+            padding: defaultPadding,
+            text: confirmString,
+            onTap: controller.goConfirm,
+          ),
         ),
         body: SingleChildScrollView(
           child: _sectionPaymentData(),

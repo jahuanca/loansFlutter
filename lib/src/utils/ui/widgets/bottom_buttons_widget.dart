@@ -17,10 +17,12 @@ class BottomButtonsWidget extends StatelessWidget {
         (e) => ButtonWidget(text: e.title, onTap: e.onTap,)
       ).toList();
 
-    return SizedBox(
-      height: kBottomNavigationBarHeight,
-      child: Row(
-        children: widgets,
+    return SafeArea(
+      child: SizedBox(
+        height: kBottomNavigationBarHeight,
+        child: Row(
+          children: widgets,
+        ),
       ),
     );
   }

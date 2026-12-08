@@ -21,7 +21,7 @@ class AddLoanQuotasPage extends StatelessWidget {
       init: controller,
       id: pageIdGet,
       builder: (controller) => Scaffold(
-          bottomNavigationBar: _bottomButtons(),
+          bottomNavigationBar: SafeArea(child: _bottomButtons()),
           appBar: appBarWidget(
             actions: [
               IconButton(onPressed: controller.goShareInformation, icon: const Icon(Icons.copy))

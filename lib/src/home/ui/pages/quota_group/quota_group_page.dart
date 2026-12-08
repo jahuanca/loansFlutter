@@ -43,7 +43,7 @@ class QuotaGroupPage extends StatelessWidget {
           child: Scaffold(
             appBar: _appBar(),
             body: _body(size),
-            bottomNavigationBar: _bottomNavigation(),
+            bottomNavigationBar: SafeArea(child: _bottomNavigation()),
           ),
         ),
       ),
