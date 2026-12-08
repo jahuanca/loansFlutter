@@ -23,13 +23,20 @@ class FilterRecoveryAgentController extends GetxController {
   final GetUsersUseCase getUsersUseCase;
 
   List<UserEntity> users = [allRecoveryAgentsOption];
+
+  /// Valor que se pasa al dropdown. Siempre debe existir en [users]: el
+  /// DropdownButton de Flutter falla si su value no está entre sus items.
   int idRecoveryAgentSelected = allRecoveryAgents;
+
+  /// Recuperador guardado en LocalPreferences. Se aplica al dropdown recién
+  /// cuando llegan los usuarios de GET /user (ver [getUsers]).
+  int _idRecoveryAgentSaved = allRecoveryAgents;
 
   FilterRecoveryAgentController({required this.getUsersUseCase});
 
   @override
   void onInit() {
-    idRecoveryAgentSelected =
+    _idRecoveryAgentSaved =
         LocalPreferences().filterByAssignedRecoveryAgent();
     super.onInit();
   }
@@ -48,10 +55,11 @@ class FilterRecoveryAgentController extends GetxController {
     if (data != null) {
       users = [allRecoveryAgentsOption, ...data];
     }
-    // Si el recuperador guardado ya no existe, se muestra "Todos".
-    if (users.every((e) => e.id != idRecoveryAgentSelected)) {
-      idRecoveryAgentSelected = allRecoveryAgents;
-    }
+    // Si el recuperador guardado no llegó (ya no existe o falló la carga),
+    // se muestra "Todos".
+    final bool isSavedInUsers = users.any((e) => e.id == _idRecoveryAgentSaved);
+    idRecoveryAgentSelected =
+        isSavedInUsers ? _idRecoveryAgentSaved : allRecoveryAgents;
     update([assignedRecoveryIdGet]);
   }
 
