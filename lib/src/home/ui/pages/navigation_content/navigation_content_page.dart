@@ -6,6 +6,7 @@ import 'package:loands_flutter/src/home/ui/pages/home_calendar/home_calendar_pag
 import 'package:loands_flutter/src/home/ui/pages/navigation_content/navigation_content_controller.dart';
 import 'package:loands_flutter/src/loans/ui/pages/loans/loans_page.dart';
 import 'package:loands_flutter/src/settings/ui/pages/home_settings/home_settings_page.dart';
+import 'package:loands_flutter/src/utils/core/ids_get.dart';
 import 'package:utils/utils.dart';
 
 class NavigationContentPage extends StatelessWidget {
@@ -25,7 +26,7 @@ class NavigationContentPage extends StatelessWidget {
     DashboardPage(),
     HomeCalendarPage(),
     LoansPage(
-      tag: 'allLoans',
+      tag: allLoansTag,
     ),
     CustomersPage(),
     HomeSettingsPage(),
