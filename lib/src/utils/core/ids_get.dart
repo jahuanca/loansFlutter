@@ -26,3 +26,6 @@ const String addressTypeIdGet = 'addressTypeIdGet';
 const String isPrimaryIdGet = 'isPrimaryIdGet';
 const String addressImageIdGet = 'addressImageIdGet';
 const String locationIdGet = 'locationIdGet';
+
+/// Tag del LoansController de la pestaña Préstamos (NavigationContentPage).
+const String allLoansTag = 'allLoans';

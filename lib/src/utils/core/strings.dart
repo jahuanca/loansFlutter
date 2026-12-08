@@ -119,3 +119,7 @@ const String sentNotificationsString = 'Enviadas';
 const String sentByString = 'Enviada por';
 const String customerWithoutRegisteredPhoneString = 'El cliente no tiene teléfono registrado';
 const String couldNotMarkAsSentString = 'No se pudo marcar la notificación como enviada';
+const String filterByRecoveryAgentString = 'Filtrar por recuperador';
+const String allRecoveryAgentsString = 'Todos';
+const String acceptString = 'Aceptar';
+const String filterAppliedString = 'Filtro aplicado';
