@@ -9,6 +9,7 @@ import 'package:loands_flutter/src/home/domain/entities/capital_movement_entity.
 import 'package:loands_flutter/src/loans/data/requests/get_quotas_by_date_request.dart';
 import 'package:loands_flutter/src/loans/domain/entities/quota_entity.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
+import 'package:loands_flutter/src/utils/core/recovery_agent_filter.dart';
 import 'package:utils/utils.dart';
 
 class SummaryOnlineDatastore extends SummaryDatastore {
@@ -18,6 +19,7 @@ class SummaryOnlineDatastore extends SummaryDatastore {
     final AppHttpManager appHttpManager = AppHttpManager();
     final Result<AppResponseHttp> response = await appHttpManager.get(
       url: '/utils/summary-of-dashboard',
+      query: recoveryAgentFilterQuery(),
     );
     return executeResponseObject<SummaryOfDashboardResponse>(
         response: response, convert: SummaryOfDashboardResponse.fromJson);
@@ -29,7 +31,7 @@ class SummaryOnlineDatastore extends SummaryDatastore {
     final AppHttpManager appHttpManager = AppHttpManager();
     final Result<AppResponseHttp> response = await appHttpManager.get(
         url: '/utils/quotasOfDate',
-        query: request.toJson());
+        query: {...request.toJson(), ...recoveryAgentFilterQuery()});
     return executeResponseList<DashboardQuotaResponse>(
         response: response, convert: dashboardQuotasResponseFromJson);
   }
@@ -60,6 +62,7 @@ class SummaryOnlineDatastore extends SummaryDatastore {
     final AppHttpManager appHttpManager = AppHttpManager();
     final Result<AppResponseHttp> response = await appHttpManager.get(
       url: '/utils/summary-of-calendar',
+      query: recoveryAgentFilterQuery(),
     );
 
     return executeResponseObject<SummaryOfCalendarResponse>(

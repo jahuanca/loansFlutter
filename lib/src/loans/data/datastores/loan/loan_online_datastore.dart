@@ -7,6 +7,7 @@ import 'package:loands_flutter/src/loans/data/datastores/loan/loan_datastore.dar
 import 'package:loands_flutter/src/loans/domain/entities/loan_entity.dart';
 import 'package:loands_flutter/src/utils/core/helpers.dart';
 import 'package:loands_flutter/src/utils/core/hive_db_config.dart';
+import 'package:loands_flutter/src/utils/core/recovery_agent_filter.dart';
 import 'package:utils/utils.dart';
 
 class LoanOnlineDatastore extends LoanDatastore {
@@ -24,7 +25,13 @@ class LoanOnlineDatastore extends LoanDatastore {
   @override
   Future<Result<List<LoanEntity>>> getAll(GetLoansRequest request) async {
     final AppHttpManager appHttpManager = AppHttpManager();
-    final response = await appHttpManager.get(url: '/loan', query: request.toJson());
+    // Los préstamos de un cliente (idCustomer) se muestran completos: el
+    // filtro por recuperador solo aplica a los listados generales.
+    final Map<String, dynamic> query = {
+      ...request.toJson(),
+      if (request.idCustomer == null) ...recoveryAgentFilterQuery(),
+    };
+    final response = await appHttpManager.get(url: '/loan', query: query);
 
     return executeResponseList<LoanEntity>(
         response: response, 
