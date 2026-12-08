@@ -21,11 +21,13 @@ class AddCustomerPage extends StatelessWidget {
         text: addCustomerString,
         hasArrowBack: true,
       ),
-      bottomNavigationBar: Padding(
-        padding: defaultPadding,
-        child: ButtonWidget(
-          text: createString,
-          onTap: controller.goCreate,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: defaultPadding,
+          child: ButtonWidget(
+            text: createString,
+            onTap: controller.goCreate,
+          ),
         ),
       ),
       // Un solo scroll para las dos secciones: por eso van con isScrollable: false.

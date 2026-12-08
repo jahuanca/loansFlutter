@@ -21,7 +21,7 @@ class AddSpecialLoanQuotasPage extends StatelessWidget {
         init: controller,
         id: pageIdGet,
         builder: (controller) => Scaffold(
-            bottomNavigationBar: _bottomButtons(),
+            bottomNavigationBar: SafeArea(child: _bottomButtons()),
             appBar: appBarWidget(text: 'Calendario', hasArrowBack: true),
             body: _detailQuotas(size: size)));
   }

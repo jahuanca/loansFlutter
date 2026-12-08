@@ -33,7 +33,7 @@ class AddSpecialLoanPage extends StatelessWidget {
         },
         child: Scaffold(
           appBar: appBarWidget(text: 'Préstamo especial', hasArrowBack: true),
-          bottomNavigationBar: _bottomButtons(),
+          bottomNavigationBar: SafeArea(child: _bottomButtons()),
           body: SingleChildScrollView(
             child: Column(
               children: [

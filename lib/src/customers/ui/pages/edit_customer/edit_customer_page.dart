@@ -21,9 +21,11 @@ class EditCustomerPage extends StatelessWidget {
         EditCustomerSection.personalData => AddCustomerPersonalDataPage(),
         EditCustomerSection.manageData => AddCustomerManageDataPage(),
       },
-      bottomNavigationBar: Padding(
-        padding: defaultPadding,
-        child: ButtonWidget(text: saveString, onTap: controller.save),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: defaultPadding,
+          child: ButtonWidget(text: saveString, onTap: controller.save),
+        ),
       ),
     );
   }

@@ -26,7 +26,7 @@ class PayQuotaMultiplePage extends StatelessWidget {
           height: size.height,
           child: Scaffold(
             appBar: appBarWidget(text: 'Pago múltiple', hasArrowBack: true),
-            bottomNavigationBar: _bottomNavigation(),
+            bottomNavigationBar: SafeArea(child: _bottomNavigation()),
             body: ListView(
               children: [
                 if (controller.isPending) _form(context),

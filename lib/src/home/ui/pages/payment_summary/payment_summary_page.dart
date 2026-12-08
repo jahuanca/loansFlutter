@@ -24,7 +24,7 @@ class PaymentSummaryPage extends StatelessWidget {
         onRefresh: controller.getSummaryMonths,
         child: Scaffold(
           appBar: appBarWidget(text: 'Resumen de pagos', hasArrowBack: true),
-          bottomNavigationBar: _bottomSection(),
+          bottomNavigationBar: SafeArea(child: _bottomSection()),
           body: ListView.builder(
             itemCount: controller.summary.length,
             itemBuilder: (context, index) => _item(

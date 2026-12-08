@@ -184,11 +184,13 @@ class LoanDetailPage extends StatelessWidget {
     if(condition == false) {
       return null;
     }
-    return Padding(
-      padding: defaultPadding,
-      child: ButtonWidget(
-        text: 'Pagar cuota',
-        onTap: controller.goToPayQuota,
+    return SafeArea(
+      child: Padding(
+        padding: defaultPadding,
+        child: ButtonWidget(
+          text: 'Pagar cuota',
+          onTap: controller.goToPayQuota,
+        ),
       ),
     );
   }

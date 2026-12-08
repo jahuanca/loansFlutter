@@ -12,7 +12,7 @@ class ChatPage extends StatelessWidget {
     return Scaffold(
       appBar: appBarWidget(text: 'Yo'),
       body: const Text('Listado de mensajes'),
-      bottomNavigationBar: _bottomNavigation(size),
+      bottomNavigationBar: SafeArea(child: _bottomNavigation(size)),
     );
   }
 
